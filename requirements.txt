@@ -25,8 +25,12 @@ python-telegram-bot==21.4
 
 # Configuration
 python-dotenv==1.0.1
-pydantic==2.7.1
-pydantic-settings==2.3.1
+# pydantic 2.10+ ships aarch64 wheels for Python 3.13 on PyPI;
+# older 2.7.x required compiling pydantic-core from Rust source, which
+# fails on Pi OS Trixie (Python 3.13) because the bundled PyO3 maxes out
+# at Python 3.12.
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
 
 # Scheduling
 APScheduler==3.10.4
@@ -38,4 +42,6 @@ tenacity==8.3.0
 structlog==24.2.0
 
 # System metrics
-psutil==5.9.8
+# psutil 6.x ships aarch64 wheels for Python 3.13; older 5.9.x falls back
+# to a slow source build on the Pi.
+psutil>=6.0,<7
