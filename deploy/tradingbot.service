@@ -1,0 +1,26 @@
+[Unit]
+Description=Crypto Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/TradingBot
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/pi/TradingBot/.env
+ExecStart=/home/pi/TradingBot/venv/bin/python main.py
+Restart=on-failure
+RestartSec=30
+StartLimitIntervalSec=300
+StartLimitBurst=5
+# Kill bot if it exceeds 512MB RAM (prevents OOM on Raspberry Pi)
+MemoryMax=512M
+# Allow 30 seconds for graceful shutdown
+TimeoutStopSec=30
+# Log to journald (use: journalctl -u tradingbot -f)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

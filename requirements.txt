@@ -1,0 +1,41 @@
+# Exchange
+ccxt==4.5.47
+
+# Async HTTP
+aiohttp==3.10.11
+
+# RSS parsing (pure Python, no C dependencies — safe on ARM)
+feedparser==6.0.11
+
+# Data processing
+pandas==2.3.2
+numpy==2.2.6
+
+# Technical analysis — pure Python, avoids TA-Lib C compile issues on Raspberry Pi
+pandas-ta==0.4.71b0
+
+# Claude API
+anthropic>=0.40.0
+
+# Async SQLite
+aiosqlite==0.20.0
+
+# Telegram
+python-telegram-bot==21.4
+
+# Configuration
+python-dotenv==1.0.1
+pydantic==2.7.1
+pydantic-settings==2.3.1
+
+# Scheduling
+APScheduler==3.10.4
+
+# Retry logic
+tenacity==8.3.0
+
+# Structured logging
+structlog==24.2.0
+
+# System metrics
+psutil==5.9.8
