@@ -63,13 +63,28 @@ class DecisionGate:
         thesis = self._current_thesis()
 
         if signal.action == "hold":
-            return await self._record(
-                signal, approved=False, thesis=thesis,
+            # HOLDs are the common case (~99% of evaluations). Log at DEBUG
+            # and skip the audit trail to avoid (a) WARNING-level log noise
+            # and (b) writing thousands of non-actionable rows per day to the
+            # `decisions` table. The audit trail still captures every real
+            # BUY or SELL the gate ever sees.
+            logger.debug(
+                "[%s] HOLD (agg=%+.3f tech=%+.3f sent=%+.3f)",
+                signal.symbol, signal.aggregate_score,
+                signal.technical_score, signal.sentiment_score,
+            )
+            return AnalystDecision(
+                symbol=signal.symbol,
+                action="hold",
+                approved=False,
                 rationale=(
-                    f"HOLD on {signal.symbol}. Aggregate score "
+                    f"HOLD on {signal.symbol}. Aggregate "
                     f"{signal.aggregate_score:+.2f} sits between buy/sell thresholds."
                 ),
-                veto_reason=None,
+                thesis_id=thesis.id if thesis else None,
+                aggregate_score=signal.aggregate_score,
+                technical_score=signal.technical_score,
+                sentiment_score=signal.sentiment_score,
             )
 
         if signal.action == "sell":

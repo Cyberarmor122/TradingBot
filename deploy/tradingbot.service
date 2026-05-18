@@ -2,6 +2,10 @@
 Description=Crypto Trading Bot
 After=network-online.target
 Wants=network-online.target
+# Restart-loop protection lives in [Unit] in systemd >= 230 — placing these
+# in [Service] silently disables them on Debian Trixie / systemd 257.
+StartLimitIntervalSec=300
+StartLimitBurst=5
 
 [Service]
 Type=simple
@@ -12,9 +16,8 @@ EnvironmentFile=/home/pi/TradingBot/.env
 ExecStart=/home/pi/TradingBot/venv/bin/python main.py
 Restart=on-failure
 RestartSec=30
-StartLimitIntervalSec=300
-StartLimitBurst=5
-# Kill bot if it exceeds 512MB RAM (prevents OOM on Raspberry Pi)
+# Kill bot if it exceeds 512MB RAM (raise to 768M on 4GB+ Pis to give the
+# analyst's Sonnet response headroom — see scripts/setup_pi.sh).
 MemoryMax=512M
 # Allow 30 seconds for graceful shutdown
 TimeoutStopSec=30
